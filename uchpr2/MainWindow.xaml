@@ -1,0 +1,51 @@
+﻿<Window x:Class="uchpr2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowState="Maximized"
+        Title="Сервис частных объявлений">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BackButton"
+                    Content="Назад"
+                    Margin="10"
+                    Grid.Column="0"
+                    Click="BackButton_Click"/>
+
+            <StackPanel Grid.Column="1" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center">
+                <Image Source="Resources/logo.png"
+                       Width="40" Height="40"
+                       Margin="0,0,10,0"/>
+                <TextBlock Text="Сервис частных объявлений"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button x:Name="AuthButton"
+                    Content="Авторизация"
+                    Margin="10"
+                    Grid.Column="2"
+                    Padding="15,5"
+                    Click="AuthButton_Click"/>
+        </Grid>
+
+        <Frame Grid.Row="1"
+               Name="MainFrame"
+               NavigationUIVisibility="Hidden"/>
+
+        <Grid Grid.Row="2" Height="30"/>
+    </Grid>
+</Window>

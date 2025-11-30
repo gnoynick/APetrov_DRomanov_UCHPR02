@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a1a14423806942e18a1211f15ccc41d5" Name="Diagram1">
+        <EntityTypeShape EntityType="ad_dataModel.ad" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ad_dataModel.category" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ad_dataModel.city" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ad_dataModel.status" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ad_dataModel.type" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="ad_dataModel.user" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <AssociationConnector Association="ad_dataModel.FK__ad__category_id__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="ad_dataModel.FK__ad__city_id__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="ad_dataModel.FK__ad__status_id__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="ad_dataModel.FK__ad__type_id__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="ad_dataModel.FK__ad__user_id__59063A47" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

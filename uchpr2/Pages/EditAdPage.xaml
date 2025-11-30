@@ -1,0 +1,52 @@
+﻿<Page x:Class="uchpr2.Pages.EditAdPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Редактирование объявления">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="PageTitle" Text="Добавление объявления"
+                   FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Width="300">
+            <TextBlock Text="Название*" Margin="0,0,0,5"/>
+            <TextBox x:Name="TitleTextBox" Text="{Binding title}" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Описание*" Margin="0,0,0,5"/>
+            <TextBox x:Name="DescriptionTextBox" Text="{Binding description}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Цена*" Margin="0,0,0,5"/>
+            <TextBox x:Name="PriceTextBox" Text="{Binding price}"  Margin="0,0,0,10"/>
+
+            <TextBlock Text="Город*" Margin="0,0,0,5"/>
+            <ComboBox x:Name="CityComboBox" Height="25" Margin="0,0,0,10" DisplayMemberPath="name"
+                     SelectedValue="{Binding city_id}" SelectedValuePath="id"/>
+
+            <TextBlock Text="Категория*" Margin="0,0,0,5"/>
+            <ComboBox x:Name="CategoryComboBox" Height="25" Margin="0,0,0,10" DisplayMemberPath="name"
+                     SelectedValue="{Binding category_id}" SelectedValuePath="id"/>
+
+            <TextBlock Text="Тип*" Margin="0,0,0,5"/>
+            <ComboBox x:Name="TypeComboBox" Height="25" Margin="0,0,0,10" DisplayMemberPath="name"
+                     SelectedValue="{Binding type_id}" SelectedValuePath="id"/>
+
+            <TextBlock Text="Статус*" Margin="0,0,0,5"/>
+            <ComboBox x:Name="StatusComboBox" Height="25" Margin="0,0,0,10" DisplayMemberPath="name"
+                     SelectedValue="{Binding status_id}" SelectedValuePath="id" SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+            <StackPanel x:Name="ProfitPanel" Visibility="Collapsed" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Полученная сумма:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="ProfitTextBox" Width="100"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button Content="Сохранить" Click="ButtonSave_Click" Width="300" Margin="0,0,0,60"/>  
+        </StackPanel>
+    </Grid>
+</Page>

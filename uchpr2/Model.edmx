@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ad_dataModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ad">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="title" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="post_date" Type="date" />
+          <Property Name="city_id" Type="int" />
+          <Property Name="category_id" Type="int" />
+          <Property Name="type_id" Type="int" />
+          <Property Name="status_id" Type="int" />
+          <Property Name="price" Type="int" />
+        </EntityType>
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="city">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="status">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="type">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="password" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__ad__category_id__5AEE82B9">
+          <End Role="category" Type="Self.category" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="category">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__city_id__59FA5E80">
+          <End Role="city" Type="Self.city" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="city_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__status_id__5CD6CB2B">
+          <End Role="status" Type="Self.status" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="status">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__type_id__5BE2A6F2">
+          <End Role="type" Type="Self.type" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__user_id__59063A47">
+          <End Role="user" Type="Self.user" Multiplicity="1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ad_dataModelContainer">
+          <EntitySet Name="ad" EntityType="Self.ad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="category" EntityType="Self.category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="city" EntityType="Self.city" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="status" EntityType="Self.status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type" EntityType="Self.type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="user" EntityType="Self.user" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__ad__category_id__5AEE82B9" Association="Self.FK__ad__category_id__5AEE82B9">
+            <End Role="category" EntitySet="category" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__city_id__59FA5E80" Association="Self.FK__ad__city_id__59FA5E80">
+            <End Role="city" EntitySet="city" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__status_id__5CD6CB2B" Association="Self.FK__ad__status_id__5CD6CB2B">
+            <End Role="status" EntitySet="status" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__type_id__5BE2A6F2" Association="Self.FK__ad__type_id__5BE2A6F2">
+            <End Role="type" EntitySet="type" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__user_id__59063A47" Association="Self.FK__ad__user_id__59063A47">
+            <End Role="user" EntitySet="user" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ad_dataModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ad">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="title" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="post_date" Type="DateTime" Precision="0" />
+          <Property Name="city_id" Type="Int32" />
+          <Property Name="category_id" Type="Int32" />
+          <Property Name="type_id" Type="Int32" />
+          <Property Name="status_id" Type="Int32" />
+          <Property Name="price" Type="Int32" />
+          <NavigationProperty Name="category" Relationship="Self.FK__ad__category_id__5AEE82B9" FromRole="ad" ToRole="category" />
+          <NavigationProperty Name="city" Relationship="Self.FK__ad__city_id__59FA5E80" FromRole="ad" ToRole="city" />
+          <NavigationProperty Name="status" Relationship="Self.FK__ad__status_id__5CD6CB2B" FromRole="ad" ToRole="status" />
+          <NavigationProperty Name="type" Relationship="Self.FK__ad__type_id__5BE2A6F2" FromRole="ad" ToRole="type" />
+          <NavigationProperty Name="user" Relationship="Self.FK__ad__user_id__59063A47" FromRole="ad" ToRole="user" />
+        </EntityType>
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ad" Relationship="Self.FK__ad__category_id__5AEE82B9" FromRole="category" ToRole="ad" />
+        </EntityType>
+        <EntityType Name="city">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ad" Relationship="Self.FK__ad__city_id__59FA5E80" FromRole="city" ToRole="ad" />
+        </EntityType>
+        <EntityType Name="status">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ad" Relationship="Self.FK__ad__status_id__5CD6CB2B" FromRole="status" ToRole="ad" />
+        </EntityType>
+        <EntityType Name="type">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ad" Relationship="Self.FK__ad__type_id__5BE2A6F2" FromRole="type" ToRole="ad" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="ad" Relationship="Self.FK__ad__user_id__59063A47" FromRole="user" ToRole="ad" />
+        </EntityType>
+        <Association Name="FK__ad__category_id__5AEE82B9">
+          <End Role="category" Type="Self.category" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="category">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__city_id__59FA5E80">
+          <End Role="city" Type="Self.city" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="city">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="city_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__status_id__5CD6CB2B">
+          <End Role="status" Type="Self.status" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="status">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__type_id__5BE2A6F2">
+          <End Role="type" Type="Self.type" Multiplicity="0..1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="type_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ad__user_id__59063A47">
+          <End Role="user" Type="Self.user" Multiplicity="1" />
+          <End Role="ad" Type="Self.ad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ad">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ad" EntityType="Self.ad" />
+          <EntitySet Name="category" EntityType="Self.category" />
+          <EntitySet Name="city" EntityType="Self.city" />
+          <EntitySet Name="status" EntityType="Self.status" />
+          <EntitySet Name="type" EntityType="Self.type" />
+          <EntitySet Name="user" EntityType="Self.user" />
+          <AssociationSet Name="FK__ad__category_id__5AEE82B9" Association="Self.FK__ad__category_id__5AEE82B9">
+            <End Role="category" EntitySet="category" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__city_id__59FA5E80" Association="Self.FK__ad__city_id__59FA5E80">
+            <End Role="city" EntitySet="city" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__status_id__5CD6CB2B" Association="Self.FK__ad__status_id__5CD6CB2B">
+            <End Role="status" EntitySet="status" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__type_id__5BE2A6F2" Association="Self.FK__ad__type_id__5BE2A6F2">
+            <End Role="type" EntitySet="type" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ad__user_id__59063A47" Association="Self.FK__ad__user_id__59063A47">
+            <End Role="user" EntitySet="user" />
+            <End Role="ad" EntitySet="ad" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ad_dataModelContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="ad">
+            <EntityTypeMapping TypeName="ad_dataModel.ad">
+              <MappingFragment StoreEntitySet="ad">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="post_date" ColumnName="post_date" />
+                <ScalarProperty Name="city_id" ColumnName="city_id" />
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="type_id" ColumnName="type_id" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="category">
+            <EntityTypeMapping TypeName="ad_dataModel.category">
+              <MappingFragment StoreEntitySet="category">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="city">
+            <EntityTypeMapping TypeName="ad_dataModel.city">
+              <MappingFragment StoreEntitySet="city">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="status">
+            <EntityTypeMapping TypeName="ad_dataModel.status">
+              <MappingFragment StoreEntitySet="status">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type">
+            <EntityTypeMapping TypeName="ad_dataModel.type">
+              <MappingFragment StoreEntitySet="type">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="user">
+            <EntityTypeMapping TypeName="ad_dataModel.user">
+              <MappingFragment StoreEntitySet="user">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
